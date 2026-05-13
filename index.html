@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repuestos Pocho Naranjo | Especialistas Toyota</title>
+    <!-- Fuentes e Iconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS FUTURISTAS Y OSCUROS --- */
+        :root {
+            --primary: #E60012; /* Rojo Toyota */
+            --dark-bg: #0a0a0a;
+            --card-bg: #161616;
+            --text-light: #f5f5f5;
+            --text-gray: #aaaaaa;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0505 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+
+        /* HEADER */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #333;
+            padding: 15px 0;
+        }
+
+        .container { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+
+        .header-flex {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 20px;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+
+        .logo-placeholder {
+            background: #fff; padding: 8px 15px; border-radius: 8px;
+            font-weight: 900; color: #000; text-align: center; line-height: 1.1;
+        }
+        .logo-placeholder i { color: var(--primary); font-size: 1.5rem; }
+
+        /* BUSCADOR */
+        .search-box {
+            flex: 1; max-width: 600px; position: relative;
+        }
+
+        .search-box input {
+            width: 100%; padding: 15px 50px 15px 20px;
+            border-radius: 50px; border: 2px solid #333;
+            background: #222; color: white; font-size: 1rem; outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(230, 0, 18, 0.4);
+        }
+
+        .search-box button {
+            position: absolute; right: 5px; top: 5px;
+            height: 42px; width: 42px; border-radius: 50%;
+            background: var(--primary); color: white; border: none;
+            cursor: pointer; transition: 0.3s;
+        }
+
+        .search-box button:hover { background: #ff3344; }
+
+        /* HERO */
+        .hero {
+            padding: 60px 0 40px; text-align: center;
+            background: radial-gradient(circle at 70% 20%, rgba(230,0,18,0.15) 0%, transparent 60%);
+        }
+
+        .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
+        .hero span { color: var(--primary); }
+        .hero p { color: var(--text-gray); font-size: 1.1rem; margin-bottom: 30px; }
+
+        .stats {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px; margin-top: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg); border: 1px solid #333;
+            padding: 20px; border-radius: 16px; text-align: center;
+        }
+
+        .stat-num { font-size: 2rem; font-weight: 800; color: var(--primary); display: block; }
+        .stat-label { color: var(--text-gray); font-size: 0.9rem; }
+
+        /* MARCAS */
+        .brands-bar {
+            padding: 20px 0; border-bottom: 1px solid #222;
+            overflow-x: auto; white-space: nowrap;
+        }
+        
+        .brand-pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+        .pill {
+            padding: 10px 22px; background: var(--glass); border: 1px solid #333;
+            border-radius: 50px; color: var(--text-gray); cursor: pointer;
+            font-weight: 600; transition: 0.3s; user-select: none;
+        }
+
+        .pill:hover, .pill.active {
+            background: var(--primary); color: white; border-color: var(--primary);
+            transform: translateY(-2px); box-shadow: 0 5px 15px rgba(230,0,18,0.3);
+        }
+
+        /* PRODUCTOS */
+        .products-section { padding: 40px 0 60px; }
+        
+        .section-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 30px; flex-wrap: wrap; gap: 15px;
+        }
+
+        .section-title { font-size: 1.8rem; font-weight: 800; }
+        .results-count { color: var(--text-gray); font-size: 0.95rem; }
+
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--card-bg); border: 1px solid #333;
+            border-radius: 16px; overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-color: rgba(230,0,18,0.4);
+        }
+
+        /* GALERÍA DE 3 FOTOS */
+        .gallery { height: 220px; position: relative; background: #0f0f12; overflow: hidden; }
+        .gallery-track { display: flex; width: 100%; height: 100%; transition: transform 0.4s ease; }
+        .gallery-slide { min-width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+        
+        .gallery-slide img { width: 100%; height: 100%; object-fit: contain; padding: 15px; }
+
+        .gallery-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 36px; height: 36px; background: rgba(0,0,0,0.6);
+            color: white; border: none; border-radius: 50%;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: 0.3s; z-index: 5;
+        }
+        .gallery-btn:hover { background: var(--primary); }
+        .gallery-btn.prev { left: 10px; }
+        .gallery-btn.next { right: 10px; }
+
+        .gallery-dots {
+            position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 8px;
+        }
+        .dot { width: 8px; height: 8px; background: rgba(255,255,255,0.3); border-radius: 50%; cursor: pointer; transition: 0.3s; }
+        .dot.active { background: var(--primary); width: 18px; border-radius: 4px; }
+
+        .card-info { padding: 18px; }
+        .card-brand { color: var(--primary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+        .card-code { color: var(--text-gray); font-size: 0.8rem; margin-bottom: 8px; }
+        .card-title { font-size: 1rem; font-weight: 600; line-height: 1.4; margin-bottom: 12px; height: 44px; overflow: hidden; }
+        .card-group { display: inline-block; background: rgba(230,0,18,0.1); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; margin-bottom: 12px; }
+        
+        .card-price { 
+            font-size: 1.4rem; font-weight: 800; color: #00ff88; margin-bottom: 15px; 
+            /* Color verde para que destaque el precio de venta */
+        }
+        
+        .btn-ws {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 12px; background: #25D366; color: white;
+            border: none; border-radius: 10px; font-weight: 600; cursor: pointer;
+            transition: 0.3s; text-decoration: none;
+        }
+        .btn-ws:hover { background: #128C7E; transform: translateY(-2px); }
+
+        /* FOOTER */
+        footer { background: #050505; border-top: 1px solid #222; padding: 50px 0 25px; margin-top: 60px; }
+        
+        .footer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px; margin-bottom: 40px;
+        }
+
+        .footer-col h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 18px; }
+        .footer-col p, .footer-col a { color: var(--text-gray); margin-bottom: 10px; display: block; text-decoration: none; transition: 0.3s; }
+        .footer-col a:hover { color: var(--text-main); }
+        
+        .map-frame { width: 100%; height: 180px; background: #111; border-radius: 12px; overflow: hidden; border: 1px solid #333; }
+        
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #1a1a20; color: var(--text-gray); font-size: 0.9rem; }
+
+        /* WHATSAPP FLOTANTE */
+        .ws-float {
+            position: fixed; bottom: 25px; right: 25px;
+            width: 60px; height: 60px; background: #25D366;
+            color: white; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.8rem; box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+            z-index: 999; transition: 0.3s; text-decoration: none;
+        }
+        .ws-float:hover { transform: scale(1.1); box-shadow: 0 8px 25px rgba(37,211,102,0.6); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-flex { flex-direction: column; align-items: stretch; }
+            .search-box { max-width: 100%; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-flex">
+            <div class="logo-area">
+                <div class="logo-placeholder">
+                    <i class="fas fa-car-side"></i>
+                    <div>
+                        <div>REPUESTOS</div>
+                        <div>POCHO NARANJO</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Busca por código, descripción o vehículo...">
+                <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>Repuestos <span>Pocho Naranjo</span></h1>
+            <p>Especialistas en Toyota • Miles de repuestos en stock • Envíos a todo Chile</p>
+            <div class="stats">
+                <div class="stat-card"><span class="stat-num" id="countProd">0</span><span class="stat-label">Productos</span></div>
+                <div class="stat-card"><span class="stat-num" id="countBrand">0</span><span class="stat-label">Marcas</span></div>
+                <div class="stat-card"><span class="stat-num" id="countCat">0</span><span class="stat-label">Categorías</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARCAS -->
+    <div class="brands-bar">
+        <div class="container">
+            <div class="brand-pills" id="brandContainer">
+                <div class="pill active" onclick="filterBrand('TODOS')">TODOS</div>
+                <!-- Se generan con JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTOS -->
+    <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Catálogo de Repuestos</h2>
+                <span class="results-count" id="resultsInfo">Cargando...</span>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Repuestos Pocho Naranjo</h3>
+                    <p>Sociedad Comercial Fides y Naranjo Ltda.</p>
+                    <p>Especialistas en repuestos Toyota y marcas asiáticas.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <a href="tel:+56950410944"><i class="fas fa-phone"></i> +56 9 5041 0944</a>
+                    <a href="tel:+56974267045"><i class="fas fa-phone"></i> +56 9 7426 7045</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Horario</h3>
+                    <p><i class="far fa-clock"></i> Lun - Vie: 08:30 - 19:00 hrs</p>
+                    <p><i class="far fa-clock"></i> Sábados: 09:00 - 14:00 hrs</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Ubicación</h3>
+                    <div class="map-frame">
+                        <!-- Mapa placeholder -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3324.1!2d-70.0!3d-33.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDMwJzAwLjAiUyA3MMKwMDAnMDAuMCJX!5e0!3m2!1ses!2scl!4v1620000000000!5m2!1ses!2scl" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Repuestos Pocho Naranjo. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56950410944" class="ws-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        // === DATOS DE EJEMPLO (Sacados de tu Excel) ===
+        // IMPORTANTE: Aquí he puesto el PRECIO DE VENTA (P.Bruto) según tu Excel.
+        // Cuando llenes el resto, asegúrate de copiar la columna "P.Bruto".
+        const rawData = [
+            {codigo:"01T-16400-0L120",desc:"TOYOTA HILUX RADIADOR DE MOTOR KUN 2005/2015",grupo:"REFRIGERACION",precio:70000}, // P.Bruto: 70000
+            {codigo:"01T-16100-80013",desc:"TOYOTA YARIS BOMBA DE AGUA NCP150/151",grupo:"REFRIGERACION",precio:80000},      // P.Bruto: 80000
+            {codigo:"01T-04465-0K330",desc:"TOYOTA YARIS PASTILLAS DE FRENO DELANTERAS",grupo:"FRENOS",precio:44000},       // P.Bruto: 44000
+            {codigo:"01T-13568-39016",desc:"CORREA DISTRIBUCION TOYOTA HILUX KUN 1KD/2KD",grupo:"MOTOR",precio:48000},       // P.Bruto: 48000
+            {codigo:"W-924-10-KENDALL",desc:"FILTRO DE ACEITE W924-10 KENDALL",grupo:"FILTROS",precio:5500},              // P.Bruto: 5500
+            {codigo:"08NIS-P0802-ITAL",desc:"NISSAN NAVARA PASTILLAS DE FRENOS DEL HD 2.5",grupo:"FRENOS",precio:33000},   // P.Bruto: 33000
+            {codigo:"05SUZ-FR2625M-FA",desc:"SUZUKI SWIFT JGO PASTILLAS DE FRENOS DEL",grupo:"FRENOS",precio:41000},       // P.Bruto: 41000
+            {codigo:"03K-CS2231-SAFETY",desc:"KIA MORNING JGO PASTILLAS DE FRENOS DEL",grupo:"FRENOS",precio:18000},       // P.Bruto: 18000
+            {codigo:"12GR-35011-75K00-CH",desc:"GREAT WALL HOVER 2.4 JGO PASTILLAS DE FRENOS",grupo:"FRENOS",precio:18500},// P.Bruto: 18500
+            {codigo:"01T-16400-75260-BHOR",desc:"TOYOTA HILUX RADIADOR DE MOTOR 2.4 2RZFE",grupo:"REFRIGERACION",precio:75000}, // P.Bruto: 75000
+            {codigo:"01T-16321-71010N",desc:"TAPA TERMOSTATO TOYOTA HILUX 1-2-3-4Y",grupo:"REFRIGERACION",precio:35000},   // P.Bruto: 35000
+            {codigo:"01T-15100-21040-TQW",desc:"TOYOTA YARIS BOMBA DE ACEITE NCP 10-12-90-93",grupo:"MOTOR",precio:42000}, // P.Bruto: 42000
+            {codigo:"5564-ZEN",desc:"POLEA ALTERNADOR C/EMBRAGUE 5564-ZEN MEDEL",grupo:"ELECTRICO",precio:59000},         // P.Bruto: 59000
+            {codigo:"BKR6EKB-11",desc:"BUJIA NGK UNIVERSAL",grupo:"ELECTRICO",precio:3000},                              // P.Bruto: 3000
+            {codigo:"01T-48630-0K040-ALS",desc:"TOYOTA HILUX BANDEJA DE SUSPENCION SUPERIOR LH",grupo:"SUSPENSION",precio:35000}, // P.Bruto: 35000
+            {codigo:"01T-81550-BZ620-CH",desc:"TOYOTA YARIS FAROL TRAS EXT RH NGC102L",grupo:"ELECTRICO",precio:156000},  // P.Bruto: 156000
+            {codigo:"01T-31250-28180-VALE",desc:"TOYOTA RAV4 2.0 DISCO DE EMBRAGUE",grupo:"EMBRAGUE",precio:70000},       // P.Bruto: 70000
+            {codigo:"01T-11213-0L010-KIT",desc:"TOYOTA HILUX KIT EMPAQUETADURA TAPA VALVULAS",grupo:"MOTOR",precio:45000}, // P.Bruto: 45000
+            {codigo:"01T-16331-0W010-TW",desc:"TOYOTA HILUX TAPA SALIDA DE AGUA C/SENSOR RZN148L",grupo:"REFRIGERACION",precio:22000}, // P.Bruto: 22000
+            {codigo:"01T-13041-21020-025-",desc:"TOYOTA YARIS JGO METALES DE BIELA 025 NCP10/90",grupo:"MOTOR",precio:23000} // P.Bruto: 23000
+        ];
+
+        // Preparar datos finales (Detectar marca automáticamente)
+        const products = rawData.map((p, index) => {
+            let marca = "UNIVERSAL";
+            const descUpper = p.desc.toUpperCase();
+            if(descUpper.includes("TOYOTA")) marca = "TOYOTA";
+            else if(descUpper.includes("NISSAN")) marca = "NISSAN";
+            else if(descUpper.includes("KIA")) marca = "KIA";
+            else if(descUpper.includes("SUZUKI")) marca = "SUZUKI";
+            else if(descUpper.includes("GREAT WALL")) marca = "GREAT WALL";
+            else if(descUpper.includes("HYUNDAI")) marca = "HYUNDAI";
+            else if(descUpper.includes("MITSUBISHI")) marca = "MITSUBISHI";
+            else if(descUpper.includes("MAZDA")) marca = "MAZDA";
+            else if(descUpper.includes("CHEVROLET")) marca = "CHEVROLET";
+            else if(descUpper.includes("HONDA")) marca = "HONDA";
+            
+            return {
+                ...p,
+                marca: marca,
+                id: index,
+                // Fotos de prueba (3 fotos por producto como pediste)
+                fotos: [
+                    `https://via.placeholder.com/400x300/222/E60012?text=${encodeURIComponent(marca)}+1`,
+                    `https://via.placeholder.com/400x300/222/00ff88?text=${encodeURIComponent(marca)}+2`,
+                    `https://via.placeholder.com/400x300/222/ffffff?text=${encodeURIComponent(marca)}+3`
+                ]
+            };
+        });
+
+        // Variables de estado
+        let filtered = [...products];
+        let currentBrand = "TODOS";
+        
+        const grid = document.getElementById("productsGrid");
+        const brandContainer = document.getElementById("brandContainer");
+        
+        // 1. Renderizar Marcas
+        const uniqueBrands = ["TODOS", ...new Set(products.map(p => p.marca))].sort();
+        uniqueBrands.forEach(b => {
+            if(b === "TODOS") return;
+            const el = document.createElement("div");
+            el.className = "pill";
+            el.textContent = b;
+            el.onclick = () => filterBrand(b);
+            brandContainer.appendChild(el);
+        });
+
+        // 2. Stats
+        document.getElementById("countProd").textContent = products.length;
+        document.getElementById("countBrand").textContent = uniqueBrands.length - 1; // Restar TODOS
+        document.getElementById("countCat").textContent = new Set(products.map(p => p.grupo)).size;
+
+        // 3. Crear Tarjeta HTML
+        function createCard(p) {
+            return `
+            <div class="product-card">
+                <div class="gallery" id="gallery-${p.id}">
+                    <div class="gallery-track" data-current="0">
+                        ${p.fotos.map((f,i)=>`<div class="gallery-slide"><img src="${f}" alt="${p.desc}" loading="lazy"></div>`).join('')}
+                    </div>
+                    <button class="gallery-btn prev" onclick="slide(this,-1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="gallery-btn next" onclick="slide(this,1)"><i class="fas fa-chevron-right"></i></button>
+                    <div class="gallery-dots">
+                        ${p.fotos.map((_,i)=>`<span class="dot ${i===0?'active':''}" onclick="goTo(this,${i})"></span>`).join('')}
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-brand">${p.marca}</div>
+                    <div class="card-code">Código: ${p.codigo}</div>
+                    <h3 class="card-title">${p.desc}</h3>
+                    <span class="card-group">${p.grupo}</span>
+                    <div class="card-price">$${p.precio.toLocaleString('es-CL')}</div>
+                    <a href="https://wa.me/56950410944?text=${encodeURIComponent(`Hola Pocho! Me interesa:\n📦 ${p.desc}\n🔢 ${p.codigo}\n💰 $${p.precio.toLocaleString('es-CL')}\n¿Tienen stock?`)}" class="btn-ws" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Cotizar
+                    </a>
+                </div>
+            </div>`;
+        }
+
+        // 4. Renderizar Productos
+        function renderProducts() {
+            grid.innerHTML = "";
+            document.getElementById("resultsInfo").textContent = `Mostrando ${filtered.length} productos`;
+            
+            if(filtered.length === 0) {
+                grid.innerHTML = "<p style='text-align:center; grid-column:1/-1; padding:40px;'>No se encontraron resultados.</p>";
+                return;
+            }
+
+            filtered.forEach(p => {
+                grid.insertAdjacentHTML('beforeend', createCard(p));
+            });
+        }
+
+        // 5. Lógica Galería
+        window.slide = (btn, dir) => {
+            const gallery = btn.parentElement;
+            const track = gallery.querySelector('.gallery-track');
+            let cur = parseInt(track.dataset.current);
+            const total = track.children.length;
+            
+            cur = (cur + dir + total) % total;
+            track.dataset.current = cur;
+            track.style.transform = `translateX(-${cur * 100}%)`;
+            
+            gallery.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===cur));
+        };
+        
+        window.goTo = (dot, idx) => {
+            const gallery = dot.closest('.gallery');
+            const track = gallery.querySelector('.gallery-track');
+            track.dataset.current = idx;
+            track.style.transform = `translateX(-${idx * 100}%)`;
+            gallery.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+        };
+
+        // 6. Filtros y Buscador
+        window.filterBrand = (brand) => {
+            currentBrand = brand;
+            document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.textContent === brand));
+            applyFilters();
+        };
+
+        window.handleSearch = () => {
+            applyFilters();
+        };
+
+        document.getElementById('searchInput').addEventListener('keyup', (e) => {
+            if(e.key === 'Enter') handleSearch();
+            if(e.target.value === '') applyFilters();
+        });
+
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            filtered = products.filter(p => {
+                const matchBrand = currentBrand === "TODOS" || p.marca === currentBrand;
+                const matchSearch = !query || `${p.desc} ${p.codigo} ${p.grupo}`.toLowerCase().includes(query);
+                return matchBrand && matchSearch;
+            });
+            renderProducts();
+        }
+
+        // Inicializar
+        renderProducts();
+    </script>
+</body>
+</html>
